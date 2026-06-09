@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>P3-Proyecto-ClinicaVida</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #aed2f6, #bce4ce);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h1 {
+            color: #1e3a60; 
+            padding: 35px;
+            text-align: center;
+            margin: 0;
+        }
+        
+        .contenedor-pagina {
+            display: flex;
+            flex: 1;
+        }
+
+        nav {
+            width: 200px;
+            background-color: rgba(188, 228, 206, 0.5);
+            padding: 20px 10px;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav li {
+            margin-bottom: 15px; 
+            text-align: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            background-color: #1a365d; 
+            padding: 10px;
+            display: block; 
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        nav a:hover {
+            background-color: #2b5284;
+        }
+        
+        main {
+            flex: 1;
+            padding-left: 30px;
+            padding-right: 20px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-top-left-radius: 10px;
+        }
+        article {
+            padding: 15px;
+        }
+        h2 {
+            color: #1a365d;
+        }
+        p {
+            color: #333;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(26, 54, 93, 0.1);
+            border-top: 1px solid rgba(26, 54, 93, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>
+            <img src="Captura.jpg" alt="Logo" width="150" height="150" style="vertical-align: middle; border-radius: 50%;">
+            CLINICA VIDA
+        </h1>
+    </header>
+
+    <div class="contenedor-pagina">
+        <nav>
+            <ul>
+                <li><a href="pacientes.html">Pacientes</a></li>
+                <li><a href="Medicos.html">Medicos</a></li>
+                <li><a href="Citas.html">Citas</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <article>
+                <h2>Bienvenido a Clinica Vida</h2>
+                <p>¿Te has sentido mal? No te preocupes, en Clinica Vida contamos con los mejores medicos del pais, con seguridad garantizada. Despues de recibir nuestro servicios, no querras ir a alguna otra clinica, aproveche, llame ya
+</p>
+            </article>
+        </main>
+    </div>
+
+    <footer>
+        <p><b>Gardea Hernandez Christian David</b> - No.Control: 0545 - 4to Semestre - 4°I - Programacion</p>
+    </footer>
+
+</body>
+</html>

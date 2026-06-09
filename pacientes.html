@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Jua:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>P3-Proyecto-ClinicaVida-pacientes</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #aed2f6, #bce4ce);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+        }
+        .header-imagen {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .contenedor-pagina {
+            display: flex;
+            flex: 1;
+            width: 100%;
+        }
+        nav {
+            width: 200px;
+            padding: 20px 25px;
+            flex-shrink: 0;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav li {
+            margin-bottom: 12px; 
+            text-align: left;
+        }
+        nav a {
+            text-decoration: underline;
+            color: #0000ee;
+            font-size: 22px;
+        }
+        nav a:hover {
+            color: #ff0000;
+        }
+        main {
+            flex: 1;
+            padding: 20px 30px;
+            background-color: rgba(255, 255, 255, 0.6); 
+            border-top-left-radius: 10px;
+            padding-bottom: 40px;
+        }
+        h2 {
+            color: #1a365d;
+            font-family: Arial, sans-serif;
+            font-size: 2rem;
+            margin: 0 0 20px 0;
+        }
+        .seccion-integrada {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(26, 54, 93, 0.1);
+            border-top: 6px solid #1a365d;
+        }
+        .grid-formulario {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #1a365d;
+            font-size: 13px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bce4ce;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            background-color: #fafafa;
+        }
+        input:focus {
+            outline: none;
+            border-color: #1a365d;
+        }
+        .btn-submit {
+            background-color: #1a365d;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            grid-column: 1 / -1;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            background-color: #2b5284;
+        }
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            font-size: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #1a365d;
+            color: white;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(26, 54, 93, 0.1);
+            border-top: 1px solid rgba(26, 54, 93, 0.2);
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-imagen">
+        <img src="Captura.jpg" alt="Logo" width="150" height="150" style="vertical-align: middle; border-radius: 50%;"> CLINICA VIDA
+    </div>
+
+    <div class="contenedor-pagina">
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Medicos.html">Medicos</a></li>
+                <li><a href="Citas.html">Citas</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <h2>Pagina de Pacientes</h2>
+            
+            <div class="seccion-integrada">
+                <div class="form-container">
+                    <form id="formPacientes">
+                        <div class="grid-formulario">
+                            <div class="form-group">
+                                <label>ID del Paciente:</label>
+                                <input type="number" name="id_paciente" placeholder="Ej: 101" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nombre Completo:</label>
+                                <input type="text" name="nombre" placeholder="Ej: Ana Rodriguez" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Edad:</label>
+                                <input type="text" name="edad" placeholder="Ej: 37 años" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Telefono:</label>
+                                <input type="text" name="telefono" placeholder="Ej: (656)666-7788" required>
+                            </div>
+                            <div class="form-group">
+                                <label>DNI / Identificacion:</label>
+                                <input type="text" name="dni" placeholder="Ej: 12572468F" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Fecha Nacimiento:</label>
+                                <input type="text" name="nacimiento" placeholder="Ej: 10-Oct-89" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Grupo Sanguineo:</label>
+                                <input type="text" name="grupo_sang" placeholder="Ej: O+" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Alergias:</label>
+                                <input type="text" name="alergias" placeholder="Ej: Mariscos / Ninguna" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Antecedentes:</label>
+                                <input type="text" name="antecedentes" placeholder="Ej: Hipotiroidismo" required>
+                            </div>
+                            <div class="form-group">
+                                <label>RFC:</label>
+                                <input type="text" name="rfc" placeholder="Ej: RODA850808-N66" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Telefono Emergencia:</label>
+                                <input type="text" name="tel_emergencia" placeholder="Ej: Jorge Rodriguez (656-666-0000)" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Seguro Medico:</label>
+                                <input type="text" name="seguro" placeholder="Ej: IMSS (Poliza:667788)" required>
+                            </div>
+                            <button type="submit" class="btn-submit">Registrar y Dar de Alta Paciente</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table id="tablaPacientes">
+                        <thead>
+                            <tr>
+                                <th>Nombre Completo</th>
+                                <th>Edad</th>
+                                <th>Telefono</th>
+                                <th>DNI</th>
+                                <th>Nacimiento</th>
+                                <th>Grupo Sang</th>
+                                <th>Alergias</th>
+                                <th>Antecedentes</th>
+                                <th>RFC</th>
+                                <th>Telefono de Emerg</th>
+                                <th>Seguro Medico</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ana Rodriguez</td>
+                                <td>41 años</td>
+                                <td>(656)666-7788</td>
+                                <td>12572468F</td>
+                                <td>08-Ago-85</td>
+                                <td>O+</td>
+                                <td>Mariscos</td>
+                                <td>Hipotiroidismo</td>
+                                <td>RODA850808-N66</td>
+                                <td>Jorge Rodriguez (656-666-0000)</td>
+                                <td>IMSS (Poliza:667788)</td>
+                            </tr>
+                            <tr>
+                                <td>Maria Garcia</td>
+                                <td>37 años</td>
+                                <td>(656)222-3344</td>
+                                <td>87654321B</td>
+                                <td>10-Oct-89</td>
+                                <td>A-</td>
+                                <td>Penicilina</td>
+                                <td>Hipertension</td>
+                                <td>GARC891010-J22</td>
+                                <td>Luis Garcia (656-222-0000)</td>
+                                <td>GNP (Poliza:554433)</td>
+                            </tr>
+                            <tr>
+                                <td>Jorge Lopez</td>
+                                <td>31 años</td>
+                                <td>(656)333-4455</td>
+                                <td>45678912C</td>
+                                <td>05-May-95</td>
+                                <td>B+</td>
+                                <td>Polen/Polvo</td>
+                                <td>Asma Infantil</td>
+                                <td>SANR950505-K33</td>
+                                <td>Elena Lopez (656-333-0000)</td>
+                                <td>No tiene</td>
+                            </tr>
+                            <tr>
+                                <td>Sofia Martinez</td>
+                                <td>22 años</td>
+                                <td>(656)444-5566</td>
+                                <td>32165498D</td>
+                                <td>04-Abr-04</td>
+                                <td>O-</td>
+                                <td>Nueces</td>
+                                <td>Migraña Cronica</td>
+                                <td>MARS040404-C44</td>
+                                <td>Pedro Martinez (656-444-0000)</td>
+                                <td>AXA (Poliza:221100)</td>
+                            </tr>
+                            <tr>
+                                <td>Luis Hernandez</td>
+                                <td>63 años</td>
+                                <td>(656)555-6677</td>
+                                <td>98765432E</td>
+                                <td>03-Mar-63</td>
+                                <td>AB+</td>
+                                <td>Gatos</td>
+                                <td>Cirugia de Rodilla (2018)</td>
+                                <td>HERL630303-M55</td>
+                                <td>Ma.Hernandez (656-555-0000)</td>
+                                <td>ISSSTE (Poliza:334455)</td>
+                            </tr>
+                            <tr>
+                                <td>Jesus Ramirez</td>
+                                <td>55 años</td>
+                                <td>(656)777-8899</td>
+                                <td>24681357G</td>
+                                <td>12-Dic-79</td>
+                                <td>A+</td>
+                                <td>Aspirina</td>
+                                <td>Colesterol Alto</td>
+                                <td>LOPJ111111/077</td>
+                                <td>Carmen Lopez (656-777-0000)</td>
+                                <td>IMSS (Poliza:112233)</td>
+                            </tr>
+                            <tr>
+                                <td>Elena Torres</td>
+                                <td>54 años</td>
+                                <td>(656)888-9900</td>
+                                <td>36925814H</td>
+                                <td>11-Nov-71</td>
+                                <td>B-</td>
+                                <td>Latex</td>
+                                <td>Gastritis Nerviosa</td>
+                                <td>TORE981212-P88</td>
+                                <td>Sofia Torres (656-888-0000)</td>
+                                <td>No tiene</td>
+                            </tr>
+                            <tr>
+                                <td>Roberto Diaz</td>
+                                <td>44 años</td>
+                                <td>(656)999-0011</td>
+                                <td>14725836I</td>
+                                <td>02-Feb-82</td>
+                                <td>O+</td>
+                                <td>Acaros</td>
+                                <td>Padre de Cardiopatia</td>
+                                <td>DIAR820202-Q44</td>
+                                <td>Ana Diaz (656-999-0000)</td>
+                                <td>Mapfre (Poliza:445566)</td>
+                            </tr>
+                            <tr>
+                                <td>Carmen Ruiz</td>
+                                <td>70 años</td>
+                                <td>(656)000-1122</td>
+                                <td>95175382J</td>
+                                <td>06-Jun-56</td>
+                                <td>A+</td>
+                                <td>Ninguna</td>
+                                <td>Osteoporosis</td>
+                                <td>RUIC560606-R00</td>
+                                <td>Alberto Ruiz (656-000-0000)</td>
+                                <td>Seguro Popular</td>
+                            </tr>
+                            <tr>
+                                <td>Carlos Mendez</td>
+                                <td>29 años</td>
+                                <td>(656)123-4567</td>
+                                <td>74185296K</td>
+                                <td>14-Ene-97</td>
+                                <td>B-</td>
+                                <td>Ninguna</td>
+                                <td>Rinitis Alergica</td>
+                                <td>MEDC970114-H11</td>
+                                <td>Luisa Mendez (656-123-0000)</td>
+                                <td>MetLife (Poliza:889900)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p><b>Gardea Hernandez Christian David</b> - No.Control: 0545 - 4to Semestre - 4°I - Programacion</p>
+    </footer>
+
+    <script>
+        const urlAPI = 'http://localhost:5000/api/pacientes';
+
+        // este guarda los pacientes
+        document.getElementById('formPacientes').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const datos = Object.fromEntries(formData.entries());
+
+            try {
+                const respuesta = await fetch(urlAPI, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+                if (respuesta.ok) {
+                    alert('¡Paciente registrado con éxito!');
+                    e.target.reset();
+                    cargarPacientes();
+                } else {
+                    alert('Error al guardar en el servidor');
+                }
+            } catch (error) {
+                console.error(error);
+                alert('No se pudo conectar con el servidor backend');
+            }
+        });
+
+        // y este carga los pacientes en la tabla
+        async function cargarPacientes() {
+            try {
+                const respuesta = await fetch(urlAPI);
+                const pacientes = await respuesta.json();
+                const tbody = document.querySelector('#tablaPacientes tbody');
+                
+                tbody.innerHTML = ''; 
+                
+                pacientes.forEach(p => {
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                        <td>${p.nombre || ''}</td>
+                        <td>${p.edad || ''}</td>
+                        <td>${p.telefono || ''}</td>
+                        <td>${p.dni || ''}</td>
+                        <td>${p.nacimiento || ''}</td>
+                        <td>${p.grupo_sang || ''}</td>
+                        <td>${p.alergias || ''}</td>
+                        <td>${p.antecedentes || ''}</td>
+                        <td>${p.rfc || ''}</td>
+                        <td>${p.tel_emergencia || ''}</td>
+                        <td>${p.seguro || ''}</td>
+                    `;
+                    tbody.appendChild(fila);
+                });
+            } catch (error) {
+                console.error("Error al cargar la tabla:", error);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', cargarPacientes);
+    </script>
+</body>
+</html>

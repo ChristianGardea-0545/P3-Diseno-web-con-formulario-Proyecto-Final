@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Jua:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>P3-Proyecto-ClinicaVida-Medicos</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #aed2f6, #bce4ce);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+        }
+        .header-imagen {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        nav {
+            width: 100%;
+            background-color: rgba(26, 54, 93, 0.1);
+            padding: 15px 0;
+            box-sizing: border-box;
+            border-bottom: 1px solid rgba(26, 54, 93, 0.2);
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+        nav li {
+            text-align: center;
+        }
+        nav a {
+            text-decoration: underline;
+            color: #0000ee;
+            font-size: 22px;
+            font-weight: 500;
+        }
+        nav a:hover {
+            color: #ff0000;
+        }
+        .contenedor-pagina {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            width: 100%;
+        }
+        main {
+            flex: 1;
+            padding: 20px 30px;
+            background-color: rgba(255, 255, 255, 0.6); 
+            border-top-left-radius: 10px;
+            padding-bottom: 40px;
+        }
+        h2 {
+            color: #1a365d;
+            font-family: Arial, sans-serif;
+            font-size: 2rem;
+            margin: 0 0 20px 0;
+        }
+        .seccion-integrada {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(26, 54, 93, 0.1);
+            border-top: 6px solid #1a365d;
+        }
+        .grid-formulario {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #1a365d;
+            font-size: 13px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bce4ce;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            background-color: #fafafa;
+        }
+        .btn-submit {
+            background-color: #1a365d;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            grid-column: 1 / -1;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            background-color: #2b5284;
+        }
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            font-size: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #1a365d;
+            color: white;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(26, 54, 93, 0.1);
+            border-top: 1px solid rgba(26, 54, 93, 0.2);
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-imagen">
+        <img src="Captura.jpg" alt="Logo" width="150" height="150" style="vertical-align: middle; border-radius: 50%;"> CLINICA VIDA
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="pacientes.html">Pacientes</a></li>
+            <li><a href="Medicos.html">Médicos</a></li>
+            <li><a href="Citas.html">Citas</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor-pagina">
+        <main>
+            <h2>Página de Citas</h2>
+            
+            <div class="seccion-integrada">
+                <div class="form-container">
+                    <form id="formCitas">
+                        <div class="grid-formulario">
+                            <div class="form-group">
+                                <label>Nombre del Paciente:</label>
+                                <input type="text" name="paciente_cita" placeholder="Ej: Ana Rodriguez" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Médico Asignado:</label>
+                                <input type="text" name="medico_cita" placeholder="Ej: Dr. Francisco Ortega" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Motivo de Consulta:</label>
+                                <input type="text" name="motivo" placeholder="Ej: Control de hipertensión" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Fecha de la Cita:</label>
+                                <input type="text" name="fecha" placeholder="Ej: 15-Junio-2026" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Hora de la Cita:</label>
+                                <input type="text" name="hora" placeholder="Ej: 10:30 AM" required>
+                            </div>
+                            <button type="submit" class="btn-submit">Agendar Nueva Cita</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table id="tablaCitas">
+                        <thead>
+                            <tr>
+                                <th>Nombre del Paciente</th>
+                                <th>Médico Asignado</th>
+                                <th>Motivo de Consulta</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ana Rodriguez</td>
+                                <td>Dr. Francisco Ortega</td>
+                                <td>Revisión de Hipotiroidismo</td>
+                                <td>10-Junio-2026</td>
+                                <td>08:30 AM</td>
+                            </tr>
+                            <tr>
+                                <td>Maria Garcia</td>
+                                <td>Dra. Lucía Torres</td>
+                                <td>Chequeo de Hipertensión</td>
+                                <td>10-Junio-2026</td>
+                                <td>16:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Jorge Lopez</td>
+                                <td>Dra. Ana Polo</td>
+                                <td>Control de Asma Infantil</td>
+                                <td>11-Junio-2026</td>
+                                <td>15:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Sofia Martinez</td>
+                                <td>Dr. Carlos Santana</td>
+                                <td>Tratamiento de Migraña</td>
+                                <td>11-Junio-2026</td>
+                                <td>09:15 AM</td>
+                            </tr>
+                            <tr>
+                                <td>Luis Hernandez</td>
+                                <td>Dr. Miguel Herrera</td>
+                                <td>Valoración de Rodilla</td>
+                                <td>12-Junio-2026</td>
+                                <td>11:00 AM</td>
+                            </tr>
+                            <tr>
+                                <td>Jesus Ramirez</td>
+                                <td>Dr. Francisco Ortega</td>
+                                <td>Control de Colesterol</td>
+                                <td>12-Junio-2026</td>
+                                <td>13:30 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Elena Torres</td>
+                                <td>Dra. Lucía Torres</td>
+                                <td>Consulta por Gastritis</td>
+                                <td>15-Junio-2026</td>
+                                <td>17:30 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Roberto Diaz</td>
+                                <td>Dr. Carlos Santana</td>
+                                <td>Chequeo Cardiopatía</td>
+                                <td>15-Junio-2026</td>
+                                <td>14:30 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Carmen Ruiz</td>
+                                <td>Dr. Miguel Herrera</td>
+                                <td>Seguimiento Osteoporosis</td>
+                                <td>16-Junio-2026</td>
+                                <td>08:00 AM</td>
+                            </tr>
+                            <tr>
+                                <td>Carlos Mendez</td>
+                                <td>Dr. Francisco Ortega</td>
+                                <td>Tratamiento Rinitis</td>
+                                <td>16-Junio-2026</td>
+                                <td>12:00 PM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p><b>Gardea Hernández Christian David</b> - No.Control: 0545 - 4to Semestre - 4°I - Programación</p>
+    </footer>
+
+    <script>
+        const urlAPI = 'http://localhost:5000/api/citas';
+
+        document.getElementById('formCitas').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const datos = Object.fromEntries(formData.entries());
+
+            try {
+                const respuesta = await fetch(urlAPI, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+                if (respuesta.ok) {
+                    alert('¡Cita registrada correctamente!');
+                    e.target.reset();
+                    cargarCitas();
+                } else {
+                    alert('Error al procesar en el servidor');
+                }
+            } catch (error) {
+                console.error(error);
+                alert('Sin conexión con el servidor backend');
+            }
+        });
+
+        async function cargarCitas() {
+            try {
+                const respuesta = await fetch(urlAPI);
+                const citas = await respuesta.json();
+                const tbody = document.querySelector('#tablaCitas tbody');
+                tbody.innerHTML = ''; 
+                
+                citas.forEach(c => {
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                        <td>${c.paciente_cita || ''}</td>
+                        <td>${c.medico_cita || ''}</td>
+                        <td>${c.motivo || ''}</td>
+                        <td>${c.fecha || ''}</td>
+                        <td>${c.hora || ''}</td>
+                    `;
+                    tbody.appendChild(fila);
+                });
+            } catch (error) {
+                console.error("Error al cargar la tabla de citas:", error);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', cargarCitas);
+    </script>
+</body>
+</html>

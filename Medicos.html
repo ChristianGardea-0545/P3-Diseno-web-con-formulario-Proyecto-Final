@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Jua:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>P3-Proyecto-ClinicaVida-Citas</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #aed2f6, #bce4ce);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+        }
+        .header-imagen {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        nav {
+            width: 100%;
+            background-color: rgba(26, 54, 93, 0.1);
+            padding: 15px 0;
+            box-sizing: border-box;
+            border-bottom: 1px solid rgba(26, 54, 93, 0.2);
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+        nav li {
+            text-align: center;
+        }
+        nav a {
+            text-decoration: underline;
+            color: #0000ee;
+            font-size: 22px;
+            font-weight: 500;
+        }
+        nav a:hover {
+            color: #ff0000;
+        }
+        main {
+            flex: 1;
+            padding: 20px 30px;
+            background-color: rgba(255, 255, 255, 0.6); 
+            border-top-left-radius: 10px;
+            padding-bottom: 40px;
+        }
+        h2 {
+            color: #1a365d;
+            font-family: Arial, sans-serif;
+            font-size: 2rem;
+            margin: 0 0 20px 0;
+        }
+        .seccion-integrada {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(26, 54, 93, 0.1);
+            border-top: 6px solid #1a365d;
+        }
+        .grid-formulario {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #1a365d;
+            font-size: 13px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bce4ce;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            background-color: #fafafa;
+        }
+        input:focus {
+            outline: none;
+            border-color: #1a365d;
+        }
+        .btn-submit {
+            background-color: #1a365d;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            grid-column: 1 / -1;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            background-color: #2b5284;
+        }
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            font-size: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #1a365d;
+            color: white;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(26, 54, 93, 0.1);
+            border-top: 1px solid rgba(26, 54, 93, 0.2);
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-imagen">
+        <img src="Captura.jpg" alt="Logo" width="150" height="150" style="vertical-align: middle; border-radius: 50%;"> CLINICA VIDA
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="pacientes.html">Pacientes</a></li>
+            <li><a href="Medicos.html">Médicos</a></li>
+            <li><a href="Citas.html">Citas</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor-pagina">
+        <main>
+            <h2>Página de Médicos</h2>
+            
+            <div class="seccion-integrada">
+                <div class="form-container">
+                    <form id="formMedicos">
+                        <div class="grid-formulario">
+                            <div class="form-group">
+                                <label>ID del Médico:</label>
+                                <input type="text" name="id_medico" placeholder="Ej: DOC-001" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nombre Completo:</label>
+                                <input type="text" name="nombre" placeholder="Ej: Dr. Francisco Ortega" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Especialidad:</label>
+                                <input type="text" name="especialidad" placeholder="Ej: Medicina General" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Turno:</label>
+                                <input type="text" name="turno" placeholder="Ej: Matutino / Vespertino / Mixto" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Número de Colegiado:</label>
+                                <input type="text" name="num_colegiado" placeholder="Ej: 123456-A" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Horario:</label>
+                                <input type="text" name="horario" placeholder="Ej: 08:00-15:00" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Correo Corporativo:</label>
+                                <input type="text" name="correo_corporativo" placeholder="Ej: f.ortega@clinicavida.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>RFC:</label>
+                                <input type="text" name="rfc" placeholder="Ej: ORTF800502K32" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Domicilio:</label>
+                                <input type="text" name="domicilio" placeholder="Ej: Av. De la Raza #450, Ciudad Juárez" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono:</label>
+                                <input type="text" name="telefono" placeholder="Ej: (656)555-1234" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Seguro Médico (Si/No):</label>
+                                <input type="text" name="seguro_medico" placeholder="Ej: Si" required>
+                            </div>
+                            <button type="submit" class="btn-submit">Registrar y Dar de Alta Médico</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table id="tablaMedicos">
+                        <thead>
+                            <tr>
+                                <th>ID Médico</th>
+                                <th>Nombre</th>
+                                <th>Especialidad</th>
+                                <th>Turno</th>
+                                <th>Núm Colegiado</th>
+                                <th>Horario</th>
+                                <th>Correo Corporativo</th>
+                                <th>RFC</th>
+                                <th>Domicilio</th>
+                                <th>Teléfono</th>
+                                <th>Seguro Médico</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>DOC-001</td>
+                                <td>Dr. Francisco Ortega</td>
+                                <td>Medicina General</td>
+                                <td>Matutino</td>
+                                <td>541239-A</td>
+                                <td>07:00-14:00</td>
+                                <td>f.ortega@clinicavida.com</td>
+                                <td>ORTF800502K32</td>
+                                <td>Av. Tecnológico #240, Ciudad Juárez</td>
+                                <td>(656)555-4321</td>
+                                <td>Si</td>
+                            </tr>
+                            <tr>
+                                <td>DOC-002</td>
+                                <td>Dra. Lucía Torres</td>
+                                <td>Dermatología</td>
+                                <td>Vespertino</td>
+                                <td>789456-D</td>
+                                <td>15:00-21:00</td>
+                                <td>l.torres@clinicavida.com</td>
+                                <td>TORL920830L10</td>
+                                <td>Av. Paseo de la Victoria #101, Ciudad Juárez</td>
+                                <td>(656)555-9135</td>
+                                <td>Si</td>
+                            </tr>
+                            <tr>
+                                <td>DOC-003</td>
+                                <td>Dra. Ana Polo</td>
+                                <td>Pediatría</td>
+                                <td>Vespertino</td>
+                                <td>876543-B</td>
+                                <td>14:00-21:00</td>
+                                <td>a.polo@clinicavida.com</td>
+                                <td>POLA851020JX1</td>
+                                <td>Av. Benito Juárez #312, Ciudad Juárez</td>
+                                <td>(656)555-0102</td>
+                                <td>Si</td>
+                            </tr>
+                            <tr>
+                                <td>DOC-004</td>
+                                <td>Dr. Carlos Santana</td>
+                                <td>Cardiólogo</td>
+                                <td>Matutino</td>
+                                <td>456123-C</td>
+                                <td>08:00-15:00</td>
+                                <td>c.santana@clinicavida.com</td>
+                                <td>SANC900515K92</td>
+                                <td>Blvd. Gómez Morín #189, Ciudad Juárez</td>
+                                <td>(656)555-7898</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td>DOC-005</td>
+                                <td>Dr. Miguel Herrera</td>
+                                <td>Ginecología</td>
+                                <td>Mixto</td>
+                                <td>321654-E</td>
+                                <td>10:00-18:00</td>
+                                <td>m.herrera@clinicavida.com</td>
+                                <td>HERM781212MN8</td>
+                                <td>Calle Vicente Guerrero #202, Ciudad Juárez</td>
+                                <td>(656)555-8567</td>
+                                <td>Si</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p><b>Gardea Hernández Christian David</b> - No.Control: 0545 - 4to Semestre - 4°I - Programación</p>
+    </footer>
+
+    <script>
+        const urlAPI = 'http://localhost:5000/api/medicos';
+
+        document.getElementById('formMedicos').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const datos = Object.fromEntries(formData.entries());
+
+            try {
+                const respuesta = await fetch(urlAPI, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+                if (respuesta.ok) {
+                    alert('¡Médico registrado con éxito!');
+                    e.target.reset();
+                    cargarMedicos();
+                } else {
+                    alert('Error al guardar en el servidor');
+                }
+            } catch (error) {
+                console.error(error);
+                alert('No se pudo conectar con el servidor backend');
+            }
+        });
+
+        async function cargarMedicos() {
+            try {
+                const respuesta = await fetch(urlAPI);
+                const medicos = await respuesta.json();
+                const tbody = document.querySelector('#tablaMedicos tbody');
+                
+                tbody.innerHTML = ''; 
+                
+                medicos.forEach(m => {
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                        <td>${m.id_medico || ''}</td>
+                        <td>${m.nombre || ''}</td>
+                        <td>${m.especialidad || ''}</td>
+                        <td>${m.turno || ''}</td>
+                        <td>${m.num_colegiado || ''}</td>
+                        <td>${m.horario || ''}</td>
+                        <td>${m.correo_corporativo || ''}</td>
+                        <td>${m.rfc || ''}</td>
+                        <td>${m.domicilio || ''}</td>
+                        <td>${m.telefono || ''}</td>
+                        <td>${m.seguro_medico || ''}</td>
+                    `;
+                    tbody.appendChild(fila);
+                });
+            } catch (error) {
+                console.error("Error al cargar la tabla:", error);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', cargarMedicos);
+    </script>
+</body>
+</html>
